@@ -1,0 +1,45 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || (data.exists() && data.child('hostUid').val() === auth.uid))",
+
+        "actions": {
+          "$uid": {
+            ".read": "auth != null && root.child('rooms').child($roomId).child('hostUid').val() === auth.uid",
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        },
+
+        "joinRequests": {
+          "$uid": {
+            ".read": "auth != null && root.child('rooms').child($roomId).child('hostUid').val() === auth.uid",
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        },
+
+        "chat": {
+          "$messageId": {
+            ".read": "auth != null",
+            ".write": "auth != null && newData.child('uid').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 150",
+            ".validate": "newData.hasChildren(['uid','name','text','time'])"
+          }
+        }
+      }
+    },
+
+    "roomPrivate": {
+      "$roomId": {
+        ".read": "auth != null && root.child('rooms').child($roomId).child('hostUid').val() === auth.uid",
+        ".write": "auth != null && root.child('rooms').child($roomId).child('hostUid').val() === auth.uid",
+
+        "hands": {
+          "$uid": {
+            ".read": "auth != null && (auth.uid === $uid || root.child('rooms').child($roomId).child('hostUid').val() === auth.uid)"
+          }
+        }
+      }
+    }
+  }
+}

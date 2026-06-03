@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Xì Dách Online Secure</title>
+<style>
+:root{
+  --bg:#05090b;
+  --surface:#0b1114;
+  --surface2:#10191d;
+  --surface3:#142126;
+  --line:rgba(255,255,255,.10);
+  --line2:rgba(255,255,255,.18);
+  --text:#f1f7f5;
+  --muted:#9bb0aa;
+  --gold:#f4c96a;
+  --gold2:#ffe7a3;
+  --green:#32d486;
+  --green2:#18a663;
+  --red:#e05252;
+  --felt1:#1ea86b;
+  --felt2:#0f7449;
+  --felt3:#073622;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 50% -20%,rgba(50,212,134,.18),transparent 32%),
+    radial-gradient(circle at 100% 10%,rgba(244,201,106,.08),transparent 26%),
+    linear-gradient(180deg,#071012 0%,#05090b 100%);
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  color:var(--text);
+  overflow-x:hidden;
+}
+.wrap{max-width:1440px;margin:0 auto;padding:18px}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  margin-bottom:16px;
+  padding:14px 16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:0 14px 36px rgba(0,0,0,.28);
+}
+.logo{
+  font-size:clamp(30px,4vw,50px);
+  font-weight:1000;
+  letter-spacing:-1.4px;
+  color:#fff;
+  line-height:1;
+}
+.logo::after{
+  content:" ONLINE";
+  color:var(--gold);
+  text-shadow:0 0 18px rgba(244,201,106,.25);
+}
+.tag{
+  padding:9px 12px;
+  border-radius:999px;
+  background:#10191d;
+  border:1px solid var(--line);
+  font-weight:900;
+  color:#dfe9e5;
+  font-size:13px;
+}
+.panel{
+  background:linear-gradient(180deg,#10191d 0%,#0b1215 100%);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:16px;
+  box-shadow:0 14px 36px rgba(0,0,0,.26);
+  margin-bottom:14px;
+}
+h2,h3{margin:0 0 12px;color:#fff;letter-spacing:-.35px}
+input{
+  width:100%;
+  padding:14px 16px;
+  border-radius:16px;
+  border:1px solid var(--line2);
+  background:#070d10;
+  color:#fff;
+  font-size:16px;
+  margin:8px 0;
+  outline:none;
+}
+input:focus{border-color:rgba(50,212,134,.55);box-shadow:0 0 0 4px rgba(50,212,134,.10)}
+button{
+  border:0;
+  border-radius:999px;
+  padding:12px 17px;
+  margin:4px;
+  font-size:14px;
+  font-weight:1000;
+  cursor:pointer;
+  background:linear-gradient(180deg,#ffe8a6,#e3b849);
+  color:#1c1304;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+  transition:transform .12s ease, filter .12s ease, opacity .12s ease;
+}
+button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button.secondary{background:#152126;border:1px solid var(--line2);color:#eef7f3;box-shadow:none}
+button.good{background:linear-gradient(180deg,#48e99a,#19aa65);color:#03140b}
+button.danger{background:linear-gradient(180deg,#ff7777,#d64040);color:#fff}
+button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.hidden{display:none!important}
+.note,.err,.ok{
+  padding:12px 14px;
+  border-radius:16px;
+  margin:8px 0;
+  line-height:1.5;
+  font-size:14px;
+}
+.note{background:rgba(244,201,106,.09);border:1px solid rgba(244,201,106,.20);color:#ffe9ae}
+.err{background:rgba(224,82,82,.12);border:1px solid rgba(224,82,82,.28);color:#ffd6d6}
+.ok{background:rgba(50,212,134,.10);border:1px solid rgba(50,212,134,.24);color:#d9ffeb}
+.small{font-size:13px;color:var(--muted);line-height:1.45}
+.copy{user-select:all;color:#91f2c4;font-weight:1000}
+.grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.sidebar{max-height:calc(100vh - 110px);overflow:auto;padding-right:4px}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb{background:#25353a;border-radius:999px}
+.player{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px;
+  border-radius:16px;
+  background:#0d1518;
+  border:1px solid var(--line);
+  margin-bottom:8px;
+  align-items:center;
+}
+.name{font-weight:1000;color:#fff}
+.gold{color:var(--gold);font-weight:1000}
+.log{
+  max-height:190px;
+  overflow:auto;
+  background:#070d10;
+  border-radius:16px;
+  padding:11px;
+  border:1px solid var(--line);
+  font-size:12px;
+  line-height:1.55;
+}
+
+/* Professional game stage */
+.gameArea{
+  min-height:860px;
+  position:relative;
+  border-radius:32px;
+  padding:16px;
+  background:
+    radial-gradient(circle at 50% 4%,rgba(244,201,106,.11),transparent 18%),
+    linear-gradient(180deg,#0c1518 0%,#080e11 100%);
+  border:1px solid var(--line);
+  box-shadow:0 24px 70px rgba(0,0,0,.35), inset 0 0 80px rgba(255,255,255,.02);
+  overflow:hidden;
+}
+
+/* POV table, not blurry */
+.roundTable{
+  position:absolute;
+  left:50%;
+  bottom:102px;
+  transform:translateX(-50%);
+  width:min(1160px,98%);
+  height:600px;
+  clip-path:polygon(14% 0%,86% 0%,100% 100%,0% 100%);
+  background:
+    radial-gradient(ellipse at 50% 40%,rgba(40,190,117,.96) 0%,var(--felt2) 52%,var(--felt3) 100%);
+  border:10px solid rgba(96,54,27,.98);
+  box-shadow:
+    inset 0 0 0 2px rgba(255,255,255,.06),
+    inset 0 0 72px rgba(0,0,0,.28),
+    inset 0 -70px 80px rgba(0,0,0,.25),
+    0 28px 60px rgba(0,0,0,.42);
+  z-index:1;
+}
+.roundTable:before{
+  content:"";
+  position:absolute;
+  inset:20px 28px 34px;
+  clip-path:polygon(16% 0%,84% 0%,98% 100%,2% 100%);
+  border:2px solid rgba(255,255,255,.12);
+}
+.roundTable:after{
+  content:"XÌ DÁCH 21";
+  position:absolute;
+  left:50%;
+  top:44%;
+  transform:translate(-50%,-50%);
+  font-size:42px;
+  font-weight:1000;
+  color:rgba(255,255,255,.11);
+  letter-spacing:-1px;
+  white-space:nowrap;
+}
+.playerEdge{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  width:min(1200px,104%);
+  height:235px;
+  background:linear-gradient(180deg,rgba(138,84,45,.22),rgba(68,35,16,.99) 55%,rgba(28,14,7,1));
+  border-radius:50% 50% 0 0/100% 100% 0 0;
+  box-shadow:0 -12px 36px rgba(0,0,0,.42);
+  z-index:3;
+}
+.playerShadow{
+  position:absolute;
+  left:50%;
+  bottom:160px;
+  transform:translateX(-50%);
+  width:min(880px,88%);
+  height:48px;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.36),transparent 70%);
+  z-index:4;
+}
+
+/* Seats are crisp cards */
+.seat{
+  position:absolute;
+  width:186px;
+  min-height:118px;
+  background:linear-gradient(180deg,#141f23,#0e171a);
+  border:1px solid var(--line2);
+  border-radius:18px;
+  padding:10px;
+  box-shadow:0 12px 24px rgba(0,0,0,.24);
+  z-index:5;
+}
+.seat.dealer{
+  left:50%;
+  top:64px;
+  transform:translateX(-50%) scale(.88);
+  background:linear-gradient(180deg,#241a12,#15100d);
+  border-color:rgba(244,201,106,.30);
+  z-index:7;
+}
+.seat.dealer:before{
+  content:"👤";
+  position:absolute;
+  left:50%;
+  top:-52px;
+  transform:translateX(-50%);
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#10191d;
+  border:1px solid var(--line2);
+  box-shadow:0 8px 16px rgba(0,0,0,.24);
+  font-size:26px;
+}
+.seat.s1{left:4%;top:174px;transform:scale(.84)}
+.seat.s2{right:4%;top:174px;transform:scale(.84)}
+.seat.s3{left:16%;top:98px;transform:scale(.72)}
+.seat.s4{right:16%;top:98px;transform:scale(.72)}
+.seat.s5{left:50%;top:172px;transform:translateX(-50%) scale(.74)}
+.seat.s6{left:50%;top:112px;transform:translateX(-50%) scale(.66)}
+
+.myHandTray{
+  position:absolute;
+  left:50%;
+  bottom:16px;
+  transform:translateX(-50%);
+  width:min(980px,99%);
+  min-height:204px;
+  background:linear-gradient(180deg,#121d21 0%,#0b1215 100%);
+  border:1px solid rgba(50,212,134,.28);
+  border-radius:34px 34px 20px 20px;
+  padding:18px 24px 22px;
+  box-shadow:0 -12px 32px rgba(0,0,0,.28);
+  z-index:8;
+}
+.myHandTray:before{
+  content:"BÀI CỦA BẠN • CHỈ BẠN NHÌN THẤY";
+  position:absolute;
+  left:50%;
+  top:-16px;
+  transform:translateX(-50%);
+  padding:6px 15px;
+  border-radius:999px;
+  background:#10191d;
+  border:1px solid rgba(50,212,134,.30);
+  font-size:12px;
+  font-weight:1000;
+  color:#91f2c4;
+}
+.myHead{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px}
+.seatHead{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cards{display:flex;gap:7px;flex-wrap:wrap;min-height:72px}
+.myHandTray .cards{min-height:114px;justify-content:center;gap:10px}
+.card{
+  width:46px;
+  height:66px;
+  background:#fff;
+  color:#121212;
+  border-radius:10px;
+  padding:5px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  font-weight:1000;
+  border:1px solid rgba(0,0,0,.10);
+  box-shadow:0 7px 14px rgba(0,0,0,.18);
+}
+.myHandTray .card{width:76px;height:106px;border-radius:13px}
+.myHandTray .card:nth-child(1){transform:translateY(3px) rotate(-4deg)}
+.myHandTray .card:nth-child(2){transform:translateY(-2px) rotate(-2deg)}
+.myHandTray .card:nth-child(3){transform:translateY(-6px) rotate(0deg)}
+.myHandTray .card:nth-child(4){transform:translateY(-2px) rotate(2deg)}
+.myHandTray .card:nth-child(5){transform:translateY(3px) rotate(4deg)}
+.myHandTray .card:nth-child(6){transform:translateY(7px) rotate(6deg)}
+.card.red{color:#c91f32}
+.rank{font-size:15px}
+.suit{font-size:20px;text-align:center}
+.card.back{
+  background:linear-gradient(135deg,#214fe8,#0c2066);
+  color:#fff;
+  align-items:center;
+  justify-content:center;
+  border-color:rgba(255,255,255,.14);
+}
+.card.back:before{content:"★";font-size:24px;color:var(--gold)}
+.controls{
+  position:absolute;
+  left:50%;
+  bottom:242px;
+  transform:translateX(-50%);
+  text-align:center;
+  background:#10191d;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:12px 14px;
+  min-width:min(700px,94%);
+  z-index:9;
+  box-shadow:0 8px 22px rgba(0,0,0,.20);
+}
+.resultBox{
+  position:absolute;
+  left:50%;
+  top:14px;
+  transform:translateX(-50%);
+  width:min(780px,92%);
+  background:#10191d;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:10px;
+  max-height:184px;
+  overflow:auto;
+  z-index:10;
+  box-shadow:0 8px 20px rgba(0,0,0,.20);
+}
+.result{
+  padding:9px 11px;
+  border-radius:13px;
+  background:#0b1215;
+  border:1px solid rgba(255,255,255,.06);
+  margin:6px 0;
+}
+.volume{width:105px!important;margin:0!important;padding:0!important}
+
+.tableChatBar{
+  position:absolute;
+  left:50%;
+  bottom:455px;
+  transform:translateX(-50%);
+  width:min(560px,88%);
+  display:flex;
+  gap:8px;
+  background:#10191d;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:10px;
+  z-index:11;
+  box-shadow:0 8px 22px rgba(0,0,0,.20);
+}
+.tableChatBar input{
+  margin:0;
+  padding:12px 14px;
+  font-size:14px;
+}
+.tableChatBar button{
+  margin:0;
+  padding:12px 16px;
+  white-space:nowrap;
+}
+.chatBubble{
+  margin:7px 0 2px;
+  padding:8px 10px;
+  background:rgba(255,255,255,.96);
+  color:#111;
+  border-radius:14px 14px 14px 4px;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.25;
+  box-shadow:0 8px 18px rgba(0,0,0,.24);
+  max-width:100%;
+  animation:chatPop .18s ease-out;
+}
+.chatBubble.me{
+  background:#d9ffe9;
+  border-radius:14px 14px 4px 14px;
+}
+.chatBubble .chatMiniName{
+  color:#0d8b55;
+  font-size:11px;
+  font-weight:1000;
+  margin-bottom:2px;
+}
+@keyframes chatPop{
+  from{transform:translateY(4px);opacity:.2}
+  to{transform:translateY(0);opacity:1}
+}
+@media(max-width:940px){
+  .tableChatBar{position:relative;left:auto;bottom:auto;transform:none;width:100%;margin:10px 0}
+}
+
+@media(max-width:940px){
+  .wrap{padding:10px}
+  .top{flex-direction:column;align-items:flex-start}
+  .grid{grid-template-columns:1fr}
+  .sidebar{max-height:none}
+  .gameArea{min-height:auto}
+  .roundTable{position:relative;left:auto;top:auto;bottom:auto;transform:none;width:100%;height:300px;margin:8px auto;clip-path:none}
+  .roundTable:after,.playerEdge,.playerShadow{display:none}
+  .seat,.myHandTray{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%!important;margin:8px 0}
+  .controls,.resultBox{position:relative;left:auto;top:auto;bottom:auto;transform:none;width:100%;margin:10px 0}
+  .myHandTray .cards{justify-content:flex-start}
+}
+
+/* Compact chat: không che màn hình chơi */
+.tableChatBar{display:none!important}
+.tableChatDock{
+  position:absolute;
+  right:18px;
+  bottom:18px;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.chatToggleBtn{
+  width:46px;
+  height:46px;
+  padding:0;
+  margin:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:linear-gradient(180deg,#48e99a,#19aa65);
+  color:#03140b;
+  box-shadow:0 10px 24px rgba(0,0,0,.28);
+}
+.tableChatPanel{
+  display:flex;
+  gap:6px;
+  align-items:center;
+  width:min(310px,70vw);
+  background:#10191d;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:7px;
+  box-shadow:0 12px 28px rgba(0,0,0,.28);
+}
+.tableChatPanel input{
+  margin:0;
+  padding:10px 12px;
+  font-size:13px;
+  border-radius:999px;
+  min-width:0;
+}
+.tableChatPanel button{
+  margin:0;
+  padding:10px 13px;
+  white-space:nowrap;
+}
+.chatBubble{
+  max-width:160px;
+  padding:7px 9px;
+  font-size:12px;
+  line-height:1.22;
+  margin:5px 0 0;
+}
+.chatBubble .chatMiniName{
+  font-size:10px;
+}
+@media(max-width:940px){
+  .tableChatDock{
+    position:fixed;
+    right:12px;
+    bottom:12px;
+  }
+  .tableChatPanel{
+    width:min(300px,78vw);
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">XÌ DÁCH ONLINE</div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <button class="secondary" onclick="toggleMusic()" id="musicBtn">🔊 Bật nhạc</button>
+      <label class="tag" style="display:flex;align-items:center;gap:8px">
+        Âm lượng <input id="volumeSlider" class="volume" type="range" min="0" max="100" value="20" oninput="setVolume(this.value)">
+        <span id="volumeText">20%</span>
+      </label>
+      <span class="tag">Secure • Bàn tròn • Host khóa quyền</span>
+    </div>
+  </div>
+
+  <audio id="bgMusic" preload="auto"><source src="music1.mp3" type="audio/mpeg"></audio>
+  <div id="message"></div>
+
+  <section id="login" class="panel">
+    <h2>1. Nhập tên người chơi</h2>
+    <div class="small">Bản Secure dùng tài khoản ẩn danh Firebase. Người tạo phòng là host/admin cố định.</div>
+    <input id="nameInput" placeholder="Ví dụ: Tuấn">
+    <button onclick="saveName()">Tiếp tục</button>
+  </section>
+
+  <section id="lobby" class="panel hidden">
+    <h2>2. Tạo hoặc vào phòng</h2>
+    <div class="note">Tên: <b id="nameView"></b> • UID: <span id="uidView" class="copy"></span></div>
+    <button class="good" onclick="createRoom()">Tạo phòng mới</button>
+    <button class="secondary" onclick="clearName()">Đổi tên</button>
+    <input id="roomInput" placeholder="Nhập mã phòng">
+    <button onclick="joinRoom()">Vào phòng</button>
+  </section>
+
+  <section id="game" class="grid hidden">
+    <aside class="panel sidebar">
+      <h2>Phòng: <span class="copy" id="roomView"></span></h2>
+      <div class="note">Host/admin là người tạo phòng. Chế độ công bằng: admin chỉ quản trị bàn, không nhìn bài nhà khác. Bài của bạn luôn nằm ở khay dưới; bài nhà khác chỉ lật khi xét.</div>
+      <div class="small">Người chơi thường chỉ gửi yêu cầu rút/dằn. Không được sửa vàng, bài, deck, kết quả.</div>
+
+      <h3 style="margin-top:14px">Người chơi</h3>
+      <div id="players"></div>
+
+      <div id="hostBox" class="hidden">
+        <h3>Quyền host/admin</h3>
+        <input id="grantInput" type="number" value="50" placeholder="Số vàng cấp">
+        <button class="good" onclick="addBot()">Thêm máy test</button>
+        <button class="danger" onclick="deleteRoom()">Xóa phòng</button>
+      </div>
+
+      <h3>Nhật ký</h3>
+      <div class="log" id="log"></div>
+    </aside>
+
+    <main class="gameArea">
+      <div class="resultBox hidden" id="results"></div>
+      <div class="roundTable"></div>
+      <div class="playerEdge"></div>
+      <div class="playerShadow"></div>
+      <div id="dealerSeat" class="seat dealer"></div>
+      <div id="seats"></div>
+      <div id="actions" class="controls"></div>
+      <div class="tableChatDock">
+        <button class="chatToggleBtn" onclick="toggleTableChat()">💬</button>
+        <div class="tableChatPanel hidden" id="tableChatPanel">
+          <input id="tableChatInput" maxlength="150" placeholder="Nhập chat rồi Enter...">
+          <button class="good" onclick="sendTableChat()">Gửi</button>
+        </div>
+      </div>
+      <div id="mySeat" class="myHandTray"></div>
+    </main>
+  </section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCJSaly9QCQmYjQaTb7ixQvow-AQ7IJbFg",
+  authDomain: "xi-dach-online-7b2fa.firebaseapp.com",
+  databaseURL: "https://xi-dach-online-7b2fa-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  projectId: "xi-dach-online-7b2fa",
+  storageBucket: "xi-dach-online-7b2fa.firebasestorage.app",
+  messagingSenderId: "559802924884",
+  appId: "1:559802924884:web:211e4e5fdf1116e73552c1"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.database();
+const $=id=>document.getElementById(id);
+
+let uid=null, playerName=localStorage.getItem("xd_secure_name")||"";
+let roomCode="", room=null, privateRoom=null, myHand=[], roomRef=null, privateRef=null, myHandRef=null, hostTimer=null;
+let audioCtx=null,musicOn=false,masterVolume=Number(localStorage.getItem("xd_music_volume")||20)/100,chillTimer=null;
+let musicTracks=["music1.mp3","music2.mp3","music3.mp3"];
+let currentTrackIndex=Number(localStorage.getItem("xd_music_track")||0);
+
+function msg(text,type="ok"){$("message").innerHTML=text?`<div class="${type}">${text}</div>`:"";}
+auth.signInAnonymously().catch(e=>msg("Lỗi đăng nhập ẩn danh: "+escapeHtml(e.message),"err"));
+auth.onAuthStateChanged(user=>{if(!user)return;uid=user.uid;$("uidView")&&($("uidView").textContent=uid.slice(0,8));if(playerName){$("nameInput").value=playerName;showLobby();}});
+
+function saveName(){const name=$("nameInput").value.trim().slice(0,20);if(!name){msg("Nhập tên trước.","err");return;}playerName=name;localStorage.setItem("xd_secure_name",name);showLobby();}
+function showLobby(){$("login").classList.add("hidden");$("lobby").classList.remove("hidden");$("nameView").textContent=playerName;$("uidView").textContent=(uid||"").slice(0,8);msg("");}
+function clearName(){localStorage.removeItem("xd_secure_name");location.reload();}
+
+async function createRoom(){
+  try{
+    if(!uid)return msg("Đang đăng nhập ẩn danh, chờ 1 chút.","err");
+    const code=Math.random().toString(36).slice(2,7).toUpperCase(), now=Date.now();
+    const publicRoom={code,hostUid:uid,dealerUid:uid,phase:"lobby",round:0,revealed:false,createdAt:now,
+      players:{[uid]:{uid,name:playerName,gold:200,status:"waiting",seat:0,handCount:0,joinedAt:now}},
+      log:[playerName+" tạo phòng và là host/admin."]};
+    const privateData={deck:[],hands:{[uid]:[]}};
+    await db.ref("rooms/"+code).set(publicRoom);
+    await db.ref("roomPrivate/"+code).set(privateData);
+    enterRoom(code);
+  }catch(e){msg("Không tạo được phòng: "+escapeHtml(e.message)+"<br>Kiểm tra Rules đã đúng Secure chưa.","err");}
+}
+async function joinRoom(){
+  try{
+    const code=$("roomInput").value.trim().toUpperCase(); if(!code)return msg("Nhập mã phòng.","err");
+    const snap=await db.ref("rooms/"+code).once("value"); if(!snap.exists())return msg("Không tìm thấy phòng.","err");
+    await db.ref(`rooms/${code}/joinRequests/${uid}`).set({uid,name:playerName,createdAt:Date.now()});
+    enterRoom(code);
+    msg("Đã gửi yêu cầu vào bàn. Host đang xử lý tự động.");
+  }catch(e){msg("Không vào được phòng: "+escapeHtml(e.message),"err");}
+}
+function enterRoom(code){
+  roomCode=code;$("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("roomView").textContent=code;
+  if(roomRef)roomRef.off(); if(privateRef)privateRef.off(); if(myHandRef)myHandRef.off(); if(hostTimer)clearInterval(hostTimer);
+  roomRef=db.ref("rooms/"+code); roomRef.on("value",s=>{room=s.val(); if(!room){alert("Phòng đã bị xóa");location.reload();return;} render();});
+  myHandRef=db.ref(`roomPrivate/${code}/hands/${uid}`); myHandRef.on("value",s=>{myHand=s.val()||[];render();});
+  privateRef=db.ref("roomPrivate/"+code);
+  privateRef.on("value",s=>{if(room&&room.hostUid===uid){privateRoom=s.val()||{};}});
+  hostTimer=setInterval(hostLoop,700);
+}
+
+function isHost(){return room&&room.hostUid===uid}
+function isDealer(){return room&&room.dealerUid===uid}
+function allPlayers(){return Object.values(room?.players||{}).sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0))}
+function children(){return allPlayers().filter(p=>p.uid!==room.dealerUid)}
+
+function render(){
+  if(!room)return;
+  $("hostBox").classList.toggle("hidden",!isHost());
+  renderPlayers();renderLog();renderTable();renderActions();renderResults();
+}
+function renderPlayers(){
+  $("players").innerHTML=allPlayers().map(p=>`<div class="player"><div><div class="name">${escapeHtml(p.name)} ${p.uid===room.hostUid?"⭐ Host":""} ${p.uid===room.dealerUid?"👑 Cái":""} ${p.uid===uid?"• Bạn":""}</div><div class="small">${statusText(p.status)} • ${p.gold||0} vàng • ${p.handCount||0} lá</div></div><div>${isHost()?`<button class="secondary" onclick="grantGold('${p.uid}')">Cấp</button>`:""}</div></div>`).join("");
+}
+function renderLog(){const logs=room.log||[];$("log").innerHTML=logs.slice(-50).map(x=>`<div>${escapeHtml(x)}</div>`).join("");$("log").scrollTop=$("log").scrollHeight;}
+
+function latestChatFor(playerUid){
+  if(!room||!room.chat)return null;
+  const now=Date.now();
+  const arr=Object.values(room.chat)
+    .filter(m=>m.uid===playerUid && (now-(m.time||0)<12000))
+    .sort((a,b)=>(b.time||0)-(a.time||0));
+  return arr[0]||null;
+}
+function chatBubbleHtml(playerUid){
+  const m=latestChatFor(playerUid);
+  if(!m)return "";
+  return `<div class="chatBubble ${m.uid===uid?"me":""}">
+    <div class="chatMiniName">${escapeHtml(m.name||"Người chơi")}</div>
+    ${escapeHtml(m.text||"")}
+  </div>`;
+}
+function toggleTableChat(){
+  const panel=$("tableChatPanel");
+  if(!panel)return;
+  panel.classList.toggle("hidden");
+  if(!panel.classList.contains("hidden")){
+    setTimeout(()=>{$("tableChatInput")&&$("tableChatInput").focus();},50);
+  }
+}
+async function sendTableChat(){
+  try{
+    const input=$("tableChatInput");
+    const text=(input.value||"").trim().slice(0,150);
+    if(!text)return;
+    input.value="";
+    const panel=$("tableChatPanel");
+    if(panel) panel.classList.add("hidden");
+    await db.ref(`rooms/${roomCode}/chat`).push({
+      uid,
+      name:playerName||room?.players?.[uid]?.name||"Người chơi",
+      text,
+      time:Date.now()
+    });
+  }catch(e){
+    msg("Không gửi được chat: "+escapeHtml(e.message),"err");
+  }
+}
+
+function renderTable(){
+  const dealer=room.players?.[room.dealerUid];
+  const me=room.players?.[uid];
+  $("dealerSeat").innerHTML=dealer?(dealer.uid===uid?dealerPovTopHtml(dealer):seatHtml(dealer,true)):"";
+  let arr=children().filter(p=>p.uid!==uid);
+  const seatClasses=["s1","s2","s3","s4","s5","s6"];
+  $("seats").innerHTML=arr.slice(0,6).map((p,i)=>`<div class="seat ${seatClasses[i]||'s6'}">${seatHtml(p,false)}</div>`).join("");
+  $("mySeat").innerHTML=me?mySeatHtml(me):"";
+}
+function getVisibleHand(p){
+  // Quy tắc nhìn bài công bằng:
+  // - Dù là admin/host, bạn chỉ thấy bài của chính mình.
+  // - Bài nhà khác luôn úp cho tới khi nhà đó được xét hoặc lật toàn bàn.
+  if(p.uid===uid)return myHand;
+  if(room.revealed||room.revealedPlayers?.[p.uid])return p.publicHand||[];
+  return null;
+}
+function seatHtml(p,dealer){
+  const hand=getVisibleHand(p), visible=!!hand, score=visible?handValue(hand):"?";
+  return `<div class="seatHead"><div><b>${dealer?"Cái":"Con"}: ${escapeHtml(p.name)}</b></div><div class="gold">${p.gold||0}v</div></div>
+  ${chatBubbleHtml(p.uid)}
+  <div class="small">${statusText(p.status)} • Điểm: <b>${score}</b> ${visible&&specialText(hand)?`• <b style="color:#ffd86b">${specialText(hand)}</b>`:""}</div>
+  <div class="cards">${(p.handCount||0)?(visible?hand.map(cardHtml).join(""):Array(p.handCount).fill(0).map(cardBack).join("")):"<span class='small'>Chưa có bài</span>"}</div>`;
+}
+function mySeatHtml(p){
+  const hand=getVisibleHand(p)||[], has=hand.length>0, score=has?handValue(hand):"?";
+  return `<div class="myHead"><div><b>Bài của bạn: ${escapeHtml(p.name)}</b><div class="small">${statusText(p.status)} • Điểm: <b>${score}</b> ${has&&specialText(hand)?`• <b style="color:#ffd86b">${specialText(hand)}</b>`:""}</div></div><div class="gold">${p.gold||0} vàng</div></div>
+  ${chatBubbleHtml(p.uid)}
+  <div class="cards">${(p.handCount||0)?hand.map(cardHtml).join(""):"<span class='small'>Chưa có bài</span>"}</div>`;
+}
+function dealerPovTopHtml(p){
+  return `<div class="seatHead"><div><b>Cái: ${escapeHtml(p.name)} • Bạn</b></div><div class="gold">${p.gold||0}v</div></div>
+  <div class="small">${statusText(p.status)} • Bạn đang làm cái. Bài của bạn được hiển thị ở khay dưới.</div>
+  <div class="cards"><span class='small'>Khay dưới là bài của bạn.</span></div>`;
+}
+function renderActions(){
+  const me=room.players?.[uid]; if(!me){$("actions").innerHTML=`<div class="note">Đang chờ host cho vào bàn...</div>`;return;}
+  if(room.phase==="lobby"){ $("actions").innerHTML=isDealer()?`<button class="good" onclick="hostDeal()">Chia bài - cược 10 vàng</button>`:`<div class="note">Đợi cái chia bài.</div>`;return;}
+  if(room.phase==="players"){
+    if(room.currentTurn===uid&&me.status==="playing")$("actions").innerHTML=`<button class="good" onclick="sendAction('hit')">Rút</button><button class="secondary" onclick="sendAction('stand')">Dằn</button>`;
+    else {$("actions").innerHTML=`<div class="note">Đang tới lượt: <b>${escapeHtml(room.players?.[room.currentTurn]?.name||"người chơi")}</b></div>`;}
+    return;
+  }
+  if(room.phase==="dealer"){
+    if(isDealer()){
+      const score=handValue(myHand), must=score<=15;
+      $("actions").innerHTML=`<div class="note">Lượt cái. Điểm: <b>${score}</b>. ${must?"≤15 bắt buộc rút.":"Có thể dằn."}</div><button class="good" onclick="sendAction('dealerHit')">Cái rút</button><button class="secondary" ${must?"disabled":""} onclick="sendAction('dealerStand')">Cái dằn</button>`;
+    }else $("actions").innerHTML=`<div class="note">Đang chờ cái rút cuối.</div>`;
+    return;
+  }
+  if(room.phase==="ready_settle"){
+    if(isDealer()){
+      const pending=children().filter(p=>p.bet&&!(room.settledPlayers&&room.settledPlayers[p.uid]));
+      $("actions").innerHTML=`<div class="note">Cái xét từng nhà. Nhà nào xét mới lật bài nhà đó.</div>`+pending.map(p=>`<button class="secondary" onclick="sendAction('settleOne','${p.uid}')">Xét nhà ${escapeHtml(p.name)} ${(p.handCount||0)>=5?"• 5 lá":""}</button>`).join("")+`<div><button class="good" onclick="sendAction('settleAll')">Xét tất cả</button></div>`;
+    }else $("actions").innerHTML=`<div class="note">Chờ cái xét bài.</div>`;
+    return;
+  }
+  if(room.phase==="settled"){
+    const canTake=isXiDach(myHand)&&uid!==room.dealerUid;
+    $("actions").innerHTML=`${isDealer()?`<button class="good" onclick="sendAction('newRound')">Ván mới</button>`:`<div class="note">Chờ cái mở ván mới.</div>`}${canTake?`<button class="secondary" onclick="sendAction('takeDealer')">Nhận cái vì Xì dách</button>`:""}`;
+  }
+}
+function renderResults(){
+  const box=$("results"), results=room.results||{};
+  if(!Object.keys(results).length){box.classList.add("hidden");box.innerHTML="";return;}
+  box.classList.remove("hidden"); box.innerHTML=`<h3>Kết quả đã xét</h3>`+Object.values(results).map(r=>`<div class="result"><b>${escapeHtml(r.name)}</b>: ${escapeHtml(r.text)} <span class="gold">${r.goldChange>0?"+":""}${r.goldChange} vàng</span></div>`).join("");
+}
+
+async function sendAction(type,target=null){await db.ref(`rooms/${roomCode}/actions/${uid}`).set({uid,type,target,time:Date.now(),nonce:Math.random().toString(36).slice(2)});}
+async function hostLoop(){
+  if(!room||!isHost())return;
+  await processJoinRequests();
+  await processActions();
+  await botAuto();
+}
+async function processJoinRequests(){
+  const snap=await db.ref(`rooms/${roomCode}/joinRequests`).once("value"), reqs=snap.val()||{};
+  for(const [rid,r] of Object.entries(reqs)){
+    if(room.players?.[rid]){await db.ref(`rooms/${roomCode}/joinRequests/${rid}`).remove();continue;}
+    const used=allPlayers().map(p=>p.seat||0), seat=nextSeat(used);
+    await db.ref(`rooms/${roomCode}/players/${rid}`).set({uid:rid,name:r.name,gold:200,status:"waiting",seat,handCount:0,joinedAt:Date.now()});
+    await db.ref(`roomPrivate/${roomCode}/hands/${rid}`).set([]);
+    await pushLog(r.name+" đã vào bàn.");
+    await db.ref(`rooms/${roomCode}/joinRequests/${rid}`).remove();
+  }
+}
+async function processActions(){
+  const snap=await db.ref(`rooms/${roomCode}/actions`).once("value"), acts=snap.val()||{};
+  for(const [aid,a] of Object.entries(acts)){
+    await handleAction(aid,a);
+    await db.ref(`rooms/${roomCode}/actions/${aid}`).remove();
+  }
+}
+async function handleAction(aid,a){
+  const fresh=(await db.ref(`rooms/${roomCode}`).once("value")).val(); room=fresh;
+  const privateFresh=(await db.ref(`roomPrivate/${roomCode}`).once("value")).val()||{}; privateRoom=privateFresh;
+  const p=room.players?.[aid]; if(!p)return;
+  if(a.type==="hit"&&room.phase==="players"&&room.currentTurn===aid&&p.status==="playing")return hostHit(aid);
+  if(a.type==="stand"&&room.phase==="players"&&room.currentTurn===aid&&p.status==="playing")return hostStand(aid);
+  if(a.type==="dealerHit"&&aid===room.dealerUid&&room.phase==="dealer")return hostDealerHit();
+  if(a.type==="dealerStand"&&aid===room.dealerUid&&room.phase==="dealer"&&handValue(privateRoom.hands?.[aid]||[])>15)return patchRoom({phase:"ready_settle"});
+  if(a.type==="settleOne"&&aid===room.dealerUid&&room.phase==="ready_settle")return settleOne(a.target);
+  if(a.type==="settleAll"&&aid===room.dealerUid&&room.phase==="ready_settle")return settleAll();
+  if(a.type==="newRound"&&aid===room.dealerUid&&room.phase==="settled")return patchRoom({phase:"lobby",revealed:false,revealedPlayers:null,settledPlayers:null,currentTurn:null,results:null});
+  if(a.type==="takeDealer"&&room.phase==="settled")return takeDealer(aid);
+}
+async function hostDeal(){
+  if(!isDealer())return;
+  await sendAction("hostDealLocal");
+  await dealCards();
+}
+async function dealCards(){
+  const active=allPlayers().filter(p=>(p.gold||0)>=10); if(active.length<2)return msg("Cần ít nhất 2 người đủ 10 vàng.","err");
+  const deck=shuffle(makeDeck()), updates={}, priv={deck,hands:{}};
+  active.forEach(p=>{const hand=[deck.pop(),deck.pop()];priv.hands[p.uid]=hand;updates[`players/${p.uid}/gold`]=(p.gold||0)-10;updates[`players/${p.uid}/bet`]=10;updates[`players/${p.uid}/handCount`]=2;updates[`players/${p.uid}/publicHand`]=null;updates[`players/${p.uid}/status`]=p.uid===room.dealerUid?"dealer_wait":(isAutoDone(hand)?"done":"playing");});
+  allPlayers().filter(p=>!active.some(x=>x.uid===p.uid)).forEach(p=>{updates[`players/${p.uid}/handCount`]=0;updates[`players/${p.uid}/status`]="waiting";updates[`players/${p.uid}/bet`]=0;updates[`players/${p.uid}/publicHand`]=null;priv.hands[p.uid]=[];});
+  const order=active.filter(p=>p.uid!==room.dealerUid).map(p=>p.uid), current=order.find(id=>updates[`players/${id}/status`]==="playing")||null;
+  Object.assign(updates,{phase:current?"players":"dealer",currentTurn:current,turnOrder:order,revealed:false,revealedPlayers:null,settledPlayers:null,results:null,round:(room.round||0)+1,log:[...(room.log||[]),"Cái đã chia bài. Mỗi người cược 10 vàng."].slice(-80)});
+  await db.ref(`roomPrivate/${roomCode}`).set(priv); await patchRoom(updates);
+}
+async function hostHit(id){
+  const deck=[...(privateRoom.deck||[])], hand=[...(privateRoom.hands?.[id]||[]),deck.pop()], status=handValue(hand)>21?"bust":"playing";
+  await db.ref(`roomPrivate/${roomCode}`).update({deck,[`hands/${id}`]:hand});
+  await patchRoom({[`players/${id}/handCount`]:hand.length,[`players/${id}/status`]:status});
+  if(status==="bust")await nextTurn();
+}
+async function hostStand(id){await patchRoom({[`players/${id}/status`]:"stand"});await nextTurn();}
+async function nextTurn(){
+  const fresh=(await db.ref(`rooms/${roomCode}`).once("value")).val(), order=fresh.turnOrder||[], players=fresh.players||{};
+  const next=order.find(id=>players[id]?.status==="playing");
+  await patchRoom(next?{currentTurn:next}:{currentTurn:null,phase:"dealer"});
+}
+async function hostDealerHit(){
+  const id=room.dealerUid, deck=[...(privateRoom.deck||[])], hand=[...(privateRoom.hands?.[id]||[]),deck.pop()], status=handValue(hand)>21?"bust":"dealer_wait";
+  await db.ref(`roomPrivate/${roomCode}`).update({deck,[`hands/${id}`]:hand});
+  await patchRoom({[`players/${id}/handCount`]:hand.length,[`players/${id}/status`]:status});
+  if(status==="bust")await patchRoom({phase:"ready_settle"});
+}
+function compareOne(room,priv,p,dealer){
+  const hand=priv.hands?.[p.uid]||[], dealerHand=priv.hands?.[dealer.uid]||[], pScore=handValue(hand), dealerScore=handValue(dealerHand), dealerBust=dealerScore>21;
+  let payout=0,text="";
+  if(isXiBang(hand)){payout=30;text="Xì bàng thắng x2";}
+  else if(pScore>21){payout=0;text="Quắc, thua";}
+  else if(dealerBust){payout=20;text="Cái quắc, bạn thắng";}
+  else if(isXiBang(dealerHand)){payout=0;text="Cái xì bàng, bạn thua";}
+  else if(isXiDach(hand)&&!isXiDach(dealerHand)){payout=20;text="Xì dách thắng, có thể nhận cái";}
+  else if(pScore>dealerScore){payout=20;text=`${pScore} điểm thắng cái ${dealerScore} điểm`;}
+  else if(pScore===dealerScore){payout=10;text=`Hòa ${pScore} điểm, hoàn cược`;}
+  else{payout=0;text=`${pScore} điểm thua cái ${dealerScore} điểm`;}
+  return {payout,text,goldChange:payout-10,hand};
+}
+async function settleOne(pid){
+  if(room.settledPlayers?.[pid])return;
+  const p=room.players?.[pid], dealer=room.players?.[room.dealerUid]; if(!p||!p.bet)return;
+  const r=compareOne(room,privateRoom,p,dealer), updates={};
+  updates[`players/${pid}/gold`]=(p.gold||0)+r.payout;updates[`players/${pid}/status`]="done";updates[`players/${pid}/publicHand`]=r.hand;updates[`settledPlayers/${pid}`]=true;updates[`revealedPlayers/${pid}`]=true;updates[`results/${pid}`]={name:p.name,text:r.text,goldChange:r.goldChange};
+  updates[`players/${room.dealerUid}/gold`]=(dealer.gold||0)-r.goldChange;
+  const ids=children().filter(x=>x.bet).map(x=>x.uid), allDone=ids.every(id=>id===pid||room.settledPlayers?.[id]);
+  if(allDone){updates.phase="settled";updates.revealed=true;updates[`players/${room.dealerUid}/publicHand`]=privateRoom.hands?.[room.dealerUid]||[];}
+  await patchRoom(updates);
+}
+async function settleAll(){
+  const dealer=room.players?.[room.dealerUid], updates={}, results={...(room.results||{})}; let dealerDelta=0;
+  children().forEach(p=>{if(!p.bet||room.settledPlayers?.[p.uid])return;const r=compareOne(room,privateRoom,p,dealer);dealerDelta+=-r.goldChange;updates[`players/${p.uid}/gold`]=(p.gold||0)+r.payout;updates[`players/${p.uid}/status`]="done";updates[`players/${p.uid}/publicHand`]=r.hand;updates[`settledPlayers/${p.uid}`]=true;updates[`revealedPlayers/${p.uid}`]=true;results[p.uid]={name:p.name,text:r.text,goldChange:r.goldChange};});
+  updates[`players/${room.dealerUid}/gold`]=(dealer.gold||0)+dealerDelta;updates[`players/${room.dealerUid}/status`]="done";updates[`players/${room.dealerUid}/publicHand`]=privateRoom.hands?.[room.dealerUid]||[];updates.phase="settled";updates.revealed=true;updates.currentTurn=null;updates.results=results;
+  await patchRoom(updates);
+}
+async function takeDealer(id){const hand=privateRoom.hands?.[id]||[];if(!isXiDach(hand))return;await patchRoom({dealerUid:id});await pushLog((room.players?.[id]?.name||"Người chơi")+" nhận cái nhờ Xì dách.");}
+async function botAuto(){
+  if(room.phase!=="players")return;
+  const p=room.players?.[room.currentTurn]; if(!p?.isBot||p.status!=="playing")return;
+  const hand=privateRoom?.hands?.[p.uid]||[], score=handValue(hand);
+  if(score<16)await hostHit(p.uid); else await hostStand(p.uid);
+}
+async function grantGold(id){if(!isHost())return;const amount=Math.max(1,Math.min(999,Number($("grantInput").value||0))),p=room.players[id];await patchRoom({[`players/${id}/gold`]:(p.gold||0)+amount});}
+async function addBot(){if(!isHost())return;const used=allPlayers().map(p=>p.seat||0),seat=nextSeat(used),id="bot_"+Math.random().toString(36).slice(2,8),count=allPlayers().filter(p=>p.isBot).length,name=["Máy Test A","Máy Test B","Máy Test C","Máy Test D"][count%4];await patchRoom({[`players/${id}`]:{uid:id,name,gold:200,status:"waiting",seat,handCount:0,joinedAt:Date.now(),isBot:true}});await db.ref(`roomPrivate/${roomCode}/hands/${id}`).set([]);}
+async function deleteRoom(){if(!isHost())return;if(confirm("Xóa phòng này?")){await db.ref("rooms/"+roomCode).remove();await db.ref("roomPrivate/"+roomCode).remove();}}
+async function patchRoom(data){await db.ref("rooms/"+roomCode).update(data);}
+async function pushLog(text){await db.ref(`rooms/${roomCode}/log`).transaction(logs=>{logs=logs||[];logs.push(text);return logs.slice(-80);});}
+function nextSeat(used){for(let i=0;i<5;i++)if(!used.includes(i))return i;return used.length;}
+
+function makeDeck(){const suits=["♠","♥","♦","♣"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"],deck=[];suits.forEach(s=>ranks.forEach(r=>deck.push({rank:r,suit:s})));return deck;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function cardValue(c){if(!c)return 0;if(c.rank==="A")return 11;if(["J","Q","K"].includes(c.rank))return 10;return Number(c.rank);}
+function handValue(hand){let total=0,aces=0;(hand||[]).forEach(c=>{total+=cardValue(c);if(c.rank==="A")aces++;});while(total>21&&aces>0){total-=10;aces--;}return total;}
+function isXiBang(hand){return hand&&hand.length===2&&hand[0].rank==="A"&&hand[1].rank==="A";}
+function isXiDach(hand){return hand&&hand.length===2&&!isXiBang(hand)&&handValue(hand)===21;}
+function isAutoDone(hand){return isXiBang(hand)||isXiDach(hand);}
+function specialText(hand){if(isXiBang(hand))return"Xì bàng x2";if(isXiDach(hand))return"Xì dách";if(handValue(hand)>21)return"Quắc";return"";}
+function cardHtml(c){const red=c.suit==="♥"||c.suit==="♦";return`<div class="card ${red?"red":""}"><div class="rank">${c.rank}</div><div class="suit">${c.suit}</div><div class="rank" style="transform:rotate(180deg)">${c.rank}</div></div>`;}
+function cardBack(){return`<div class="card back"></div>`;}
+function statusText(s){return{waiting:"Đang chờ",playing:"Đang rút",stand:"Đã dằn",bust:"Quắc",dealer_wait:"Chờ cái",done:"Xong"}[s]||s||"";}
+function escapeHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+
+
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Enter") return;
+
+  const active=document.activeElement;
+  const isChatInput=active&&active.id==="tableChatInput";
+  const isOtherTyping=active&&(active.tagName==="INPUT"||active.tagName==="TEXTAREA")&&!isChatInput;
+
+  if(isChatInput){
+    e.preventDefault();
+    sendTableChat();
+    return;
+  }
+
+  if(!isOtherTyping && roomCode){
+    e.preventDefault();
+    const panel=$("tableChatPanel");
+    if(panel) panel.classList.remove("hidden");
+    setTimeout(()=>{$("tableChatInput")&&$("tableChatInput").focus();},40);
+  }
+});
+
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    const panel=$("tableChatPanel");
+    if(panel) panel.classList.add("hidden");
+  }
+});
+
+function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
+function tone(freq,duration=.12,type="sine",volume=.03){if(!musicOn)return;const ac=getAudio(),osc=ac.createOscillator(),gain=ac.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.value=volume*masterVolume;osc.connect(gain);gain.connect(ac.destination);osc.start();gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+duration);osc.stop(ac.currentTime+duration);}
+function startCodeChill(){if(chillTimer)clearInterval(chillTimer);const notes=[196,246.94,293.66,329.63,392,329.63,293.66,246.94];let i=0;chillTimer=setInterval(()=>{if(!musicOn)return;tone(notes[i%notes.length],.22,"sine",.012);if(i%2===0)tone(notes[(i+3)%notes.length]/2,.28,"sine",.008);i++;},520);}
+function setVolume(v){masterVolume=Number(v)/100;localStorage.setItem("xd_music_volume",String(v));$("volumeText").textContent=v+"%";$("bgMusic").volume=masterVolume;}
+
+function loadTrack(index){
+  const audio=$("bgMusic");
+  if(!audio)return;
+  currentTrackIndex=((index%musicTracks.length)+musicTracks.length)%musicTracks.length;
+  localStorage.setItem("xd_music_track",String(currentTrackIndex));
+  audio.src=musicTracks[currentTrackIndex];
+  audio.volume=masterVolume;
+}
+
+function nextTrack(){
+  loadTrack(currentTrackIndex+1);
+  if(musicOn){
+    $("bgMusic").play().catch(()=>startCodeChill());
+  }
+}
+
+async function toggleMusic(){
+  musicOn=!musicOn;
+  $("musicBtn").textContent=musicOn?"🔇 Tắt nhạc":"🔊 Bật nhạc";
+  const audio=$("bgMusic");
+
+  if(musicOn){
+    try{
+      getAudio();
+      if(audioCtx.state==="suspended")await audioCtx.resume();
+    }catch(e){}
+    if(!audio.src) loadTrack(currentTrackIndex);
+    audio.volume=masterVolume;
+    audio.onended=nextTrack;
+    audio.play().catch(()=>startCodeChill());
+    tone(900,.08,"triangle",.03);
+  }else{
+    audio.pause();
+    if(chillTimer)clearInterval(chillTimer);
+    chillTimer=null;
+  }
+}
+(function init(){const v=Math.round(masterVolume*100);$("volumeSlider").value=v;$("volumeText").textContent=v+"%";loadTrack(currentTrackIndex);$("bgMusic").volume=masterVolume;})();
+</script>
+</body>
+</html>
